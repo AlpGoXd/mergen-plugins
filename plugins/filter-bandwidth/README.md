@@ -14,6 +14,10 @@ It uses the transmission parameter of **Source trace**, such as S12, and S21 oth
 
 **Presets & modes → Apply Filter check** shows S21 with the band marked, S11 below it, and the bandwidth numbers in the Analysis panel.
 
+## Settings
+
+**App settings → Plugins → ⋯ → Settings…** keeps your usual drop below peak.
+
 ## Good to know
 
 - Insertion loss is measured at the highest point of the response.

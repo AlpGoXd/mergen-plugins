@@ -16,6 +16,10 @@ To lay out your normal workspace the same way, choose **Apply Antenna check** in
 
 The bandwidth also works by itself: **+ Add analysis → Antenna SWR bandwidth**, for S11 or S22.
 
+## Settings
+
+**App settings → Plugins → ⋯ → Settings…** keeps your planned frequency and SWR limit, so you set them once.
+
 ## Good to know
 
 - The SWR chart shows 1 to 5.

@@ -54,6 +54,10 @@
     apiVersion: 1,
     author: 'Alp Gokalp',
     description: 'Check an antenna: SWR and Smith chart, the best match, your frequency and the SWR bandwidth.',
+    settings: {
+      planned: { kind: 'frequency', title: 'Planned frequency', help: 'The frequency you want the antenna to work at.', defaultValue: 1_420_000_000, min: 0 },
+      limit: { kind: 'number', title: 'SWR limit', help: 'Maximum acceptable VSWR (for example 2.0 or 1.5).', defaultValue: 2.0, min: 1.05, max: 20, step: 0.1 },
+    },
     contributes: {
       analyses: [{
         id: 'swr-bandwidth',

@@ -46,6 +46,9 @@
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
     description: 'Saves a summary of the traces in a pane, and their samples, as a CSV file.',
+    settings: {
+      delimiter: { kind: 'choice', title: 'Delimiter', help: 'Character between the columns.', defaultValue: 'Comma', options: ['Comma', 'Semicolon', 'Tab'] },
+    },
     contributes: {
       exporters: [{
         id: 'csv-report',

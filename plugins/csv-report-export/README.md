@@ -15,6 +15,10 @@ You can turn either part off, separate columns with a comma, semicolon or tab, a
 
 Numbers always use a decimal point. A name that starts like a spreadsheet formula (`=`, `+`, `-`, `@`) gets a `'` in front, so the spreadsheet does not run it.
 
+## Settings
+
+**App settings → Plugins → ⋯ → Settings…** keeps the delimiter your spreadsheet expects.
+
 ## Details
 
 - Version: 1.0.0

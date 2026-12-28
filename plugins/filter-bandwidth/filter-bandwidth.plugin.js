@@ -61,6 +61,9 @@
   definePlugin({
     id: 'filter-bandwidth', name: 'Filter bandwidth', version: '1.1.0', apiVersion: 1, minAppVersion: '0.8.0',
     author: 'Alp Gokalp', description: 'Insertion loss, bandwidth, centre frequency and Q of a filter.',
+    settings: {
+      drop: { kind: 'number', title: 'Drop below peak', help: 'Where the band edges are measured.', unit: 'dB', defaultValue: 3, min: 0.1, max: 80, step: 1 },
+    },
     contributes: { analyses: [{
       id: 'bandwidth', title: 'Filter bandwidth', description: 'Insertion loss, bandwidth and Q from S21.',
       accepts: ['network'],
