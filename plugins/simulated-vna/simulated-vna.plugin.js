@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Alp Gokalp
 /*
  * Mergen Scope plugin: synthetic data, not real measurements. Install it in App settings > Plugins.
- * Compiled from src/plugins/builtin/simulated-vna.ts. For code to learn from, see examples/plugins/.
+ * Compiled from src/plugins/builtin/simulated-vna.ts.
  */
 (function() {
   "use strict";

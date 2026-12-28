@@ -6,7 +6,7 @@ Shows the voltage on an ESP32 pin as a waveform, over USB.
 
 ## You need
 
-- An ESP32 board with [voltage.ino](https://github.com/AlpGoXd/mergen-scope/blob/main/examples/esp32/voltage/voltage.ino) uploaded to it, for example with the Arduino IDE.
+- An ESP32 board with [voltage.ino](../../extras/esp32-voltage/voltage.ino) uploaded to it, for example with the Arduino IDE.
 - A browser that can use USB serial ports, such as Chrome or Edge.
 
 > **Warning:** the input is pin GPIO6 and takes 0 to 3.3 V only. A higher or negative voltage can damage the board.

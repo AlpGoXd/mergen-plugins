@@ -5,7 +5,7 @@
 /*
  * Draws the voltage on pin GPIO6 of an ESP32-C5 over USB serial. Shows `transport: { kind: 'serial' }`,
  * lines and binary blocks, points drawn while they come in, and stopping a reading.
- * The program for the board is in examples/esp32/voltage/voltage.ino.
+ * The program for the board is in extras/esp32-voltage/voltage.ino in the plugin repo.
  */
 (() => {
   'use strict';
@@ -56,7 +56,7 @@
                 const greeting = GREETING.exec(answer);
                 if (greeting) return { model: 'ESP32 voltage', firmware: greeting[1] };
               }
-              throw new Error('The board does not answer. Upload examples/esp32/voltage to it, or press its RST button.');
+              throw new Error('The board does not answer. Upload voltage.ino from the plugin page to it, or press its RST button.');
             },
 
             check(settings) {

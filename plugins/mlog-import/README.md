@@ -6,7 +6,7 @@ Opens `.mlog` files: a simple text format that your own logger or script can wri
 
 ## Use it
 
-Open or drop a `.mlog` file in Mergen Scope. Try it with this [sample file](https://github.com/AlpGoXd/mergen-scope/blob/main/examples/plugins/sample-logger.mlog).
+Open or drop a `.mlog` file in Mergen Scope. Try it with this [sample file](../../extras/mlog-import/sample-logger.mlog).
 
 ## The format
 
