@@ -12,7 +12,7 @@ Measures S-parameters with a vector network analyzer (VNA), through a small brid
 2. In Mergen Scope, choose **Connect → Bench VNA**.
 3. Set **Start**, **Stop**, **Points** (2 to 20,001) and **Measure** (`S11` or `S11 + S21`), then press **Read**.
 
-Frequencies go up to 6 GHz.
+Frequencies go up to 6 GHz and sweeps up to 20,001 points, unless the bridge says what its instrument can do.
 
 ## What the bridge must answer
 
@@ -20,12 +20,13 @@ Each WebSocket text message is one JSON object. Answer each request once, in ord
 
 | Request | `result` |
 |---|---|
-| `{ id, op: "identify" }` | `{ model, firmware?, serialNumber? }` |
+| `{ id, op: "identify" }` | `{ model, firmware?, serialNumber?, maxHz?, maxPoints? }` |
 | `{ id, op: "read", startHz, stopHz, points, measure }` | `{ z0, freqHz, s: { S11: { re, im }, S21: { re, im } } }` |
 | `{ id, op: "close" }` | `null` |
 
 - `freqHz`, `re` and `im` are arrays with exactly `points` numbers. Frequencies are in Hz and must increase.
 - `z0` is in ohms.
+- `maxHz` and `maxPoints` are optional. With them, the panel shows the instrument's own limits.
 - Send `S21` only when `measure` is `"S11 + S21"`.
 - `identify` and `read` must answer within 25 seconds, `close` within half a second.
 

@@ -12,7 +12,7 @@
  * Reply once per request, in request order, with { id, result } or
  * { id, error: "short reason" }. Echo the request id. Don't send unsolicited messages.
  * Results:
- *   identify: { model, firmware?, serialNumber? }
+ *   identify: { model, firmware?, serialNumber?, maxHz?, maxPoints? }
  *   read: { z0, freqHz, s: { S11: { re, im }, S21?: { re, im } } }
  *   close: null (acknowledges release of the instrument)
  * Frequencies are in Hz and z0 is in ohms. Return the actual measured frequencies,
@@ -22,26 +22,48 @@
 (() => {
   'use strict';
 
-  const maxPoints = 20_001;
-  const maxFrequency = 6e9;
+  // Limits until the bridge says what its instrument can do.
+  const DEFAULT_LIMITS = { maxHz: 6e9, maxPoints: 20_001 };
   const measures = ['S11', 'S11 + S21'];
   /** @param {unknown} value @returns {value is Record<string, unknown>} */
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   /** @param {unknown} value @param {number} max @returns {value is string} */
   const isText = (value, max) => typeof value === 'string' && value.length <= max && value.trim().length > 0;
 
-  /** @param {FormValues} settings */
-  function checkSweep(settings) {
+  /** @param {{ maxHz: number, maxPoints: number }} limits @returns {FormSchema} */
+  function panel({ maxHz, maxPoints }) {
+    const stop = Math.min(1200e6, maxHz);
+    return {
+      startHz: { kind: 'frequency', title: 'Start', help: 'First frequency of the sweep.', min: 0, max: maxHz, defaultValue: Math.min(800e6, stop / 2) },
+      stopHz: { kind: 'frequency', title: 'Stop', help: 'Last frequency of the sweep.', min: 0, max: maxHz, defaultValue: stop },
+      points: { kind: 'number', title: 'Points', help: 'Measured frequencies per sweep.', min: 2, max: maxPoints, integer: true, defaultValue: Math.min(101, maxPoints) },
+      measure: { kind: 'choice', title: 'Measure', help: 'S11 alone, or S11 and S21 together.', options: measures, defaultValue: 'S11 + S21' },
+    };
+  }
+
+  /** The optional limits in the identify reply. @param {unknown} result */
+  function readLimits(result) {
+    const { maxHz, maxPoints } = isObject(result) ? result : {};
+    if ((maxHz !== undefined && !(typeof maxHz === 'number' && maxHz >= 1 && maxHz <= 1e12))
+      || (maxPoints !== undefined && !(typeof maxPoints === 'number' && Number.isInteger(maxPoints) && maxPoints >= 2 && maxPoints <= 100_001))) {
+      throw new Error('The bridge returned invalid instrument limits.');
+    }
+    if (maxHz === undefined && maxPoints === undefined) return undefined;
+    return { maxHz: maxHz ?? DEFAULT_LIMITS.maxHz, maxPoints: maxPoints ?? DEFAULT_LIMITS.maxPoints };
+  }
+
+  /** @param {FormValues} settings @param {{ maxHz: number, maxPoints: number }} limits */
+  function checkSweep(settings, { maxHz, maxPoints }) {
     const startHz = Number(settings.startHz);
     const stopHz = Number(settings.stopHz);
     const points = Number(settings.points);
     const measure = String(settings.measure);
-    if (!Number.isFinite(startHz) || !Number.isFinite(stopHz) || startHz < 0 || stopHz > maxFrequency) {
-      return 'Frequencies must be between 0 Hz and 6 GHz.';
+    if (!Number.isFinite(startHz) || !Number.isFinite(stopHz) || startHz < 0 || stopHz > maxHz) {
+      return `Frequencies must be between 0 Hz and ${maxHz / 1e9} GHz.`;
     }
     if (stopHz <= startHz) return 'Stop must be above Start.';
     if (!Number.isInteger(points) || points < 2 || points > maxPoints) {
-      return 'Choose between 2 and 20,001 points.';
+      return `Choose between 2 and ${maxPoints.toLocaleString('en-US')} points.`;
     }
     if (!measures.includes(measure)) return 'Choose which S-parameters to measure.';
     return null;
@@ -88,7 +110,7 @@
       }
       components[key] = { re: entry.re, im: entry.im };
     }
-    return { kind: 'network', network: { name: 'Bench VNA', ports: 2, z0, freqHz, s: components } };
+    return { kind: 'network', network: { name: 'Bench VNA', ports: parameters.length, z0, freqHz, s: components } };
   }
 
   definePlugin({
@@ -105,15 +127,11 @@
         name: 'Bench VNA',
         note: 'Requires the local bridge program',
         transport: { kind: 'websocket', defaultPort: 8765 },
-        panel: {
-          startHz: { kind: 'frequency', title: 'Start', help: 'First frequency of the sweep.', min: 0, max: maxFrequency, defaultValue: 800e6 },
-          stopHz: { kind: 'frequency', title: 'Stop', help: 'Last frequency of the sweep.', min: 0, max: maxFrequency, defaultValue: 1200e6 },
-          points: { kind: 'number', title: 'Points', help: 'Measured frequencies per sweep.', min: 2, max: maxPoints, integer: true, defaultValue: 101 },
-          measure: { kind: 'choice', title: 'Measure', help: 'S11 alone, or S11 and S21 together.', options: measures, defaultValue: 'S11 + S21' },
-        },
+        panel: panel(DEFAULT_LIMITS),
         /** @param {DeviceContext<MessageLink>} ctx @returns {Promise<DeviceSession>} */
-        async connect({ link, signal }) {
+        async connect({ link, signal, setPanel }) {
           let nextId = 1;
+          let limits = DEFAULT_LIMITS;
           /** @param {string} op @param {Record<string, unknown>} fields @param {number} timeoutMs */
           async function request(op, fields, timeoutMs) {
             const id = nextId++;
@@ -130,12 +148,19 @@
           return {
             async identify() {
               signal.throwIfAborted();
-              return readIdentity(await request('identify', {}, 25_000));
+              const result = await request('identify', {}, 25_000);
+              const identity = readIdentity(result);
+              const own = readLimits(result);
+              if (own) {
+                limits = own;
+                setPanel(panel(limits));
+              }
+              return identity;
             },
-            check: checkSweep,
+            check: (settings) => checkSweep(settings, limits),
             async read(settings) {
               signal.throwIfAborted();
-              const invalid = checkSweep(settings);
+              const invalid = checkSweep(settings, limits);
               if (invalid) throw new Error(invalid);
               const startHz = Number(settings.startHz);
               const stopHz = Number(settings.stopHz);
