@@ -10,7 +10,9 @@ Finds the insertion loss, bandwidth, centre frequency and Q of a filter.
 2. Choose **+ Add analysis → Filter bandwidth**.
 3. Set **Drop below peak**: 3 dB gives the usual 3 dB bandwidth.
 
-It uses the transmission parameter you are looking at, such as S12, and S21 otherwise.
+It uses the transmission parameter of **Source trace**, such as S12, and S21 otherwise. Set **Source trace** to that parameter to see the marks and the band on the chart.
+
+**Presets & modes → Apply Filter check** lays out S21 with a marker at its peak, S11 and a table.
 
 ## Good to know
 

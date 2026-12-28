@@ -7,8 +7,9 @@
 
   function compute({ network, parameter }, params) {
     if (!network) throw new Error('Needs a network with a transmission parameter such as S21.');
-    const transmission = /^S(\d)(\d)$/.exec(parameter ?? '');
-    const key = transmission && transmission[1] !== transmission[2] ? parameter : 'S21';
+    const shown = /^S(?:(\d)(\d)|(\d+)_(\d+))$/.exec(parameter ?? '');
+    const through = shown && (shown[1] ?? shown[3]) !== (shown[2] ?? shown[4]);
+    const key = through ? parameter : 'S21';
     const s = network.s[key];
     if (!s) throw new Error(`The network has no ${key}.`);
     const f = network.freqHz;
@@ -43,12 +44,17 @@
       values.push({ label: 'Bandwidth', value: width, unit: 'Hz' }, { label: 'Centre', value: centre, unit: 'Hz' },
         { label: 'Q', value: Number((centre / width).toPrecision(4)) });
     }
+    // Marks and the band are drawn on the source trace, so they belong only on the measured curve.
+    const onSource = key === parameter;
+    const notes = [
+      ...(onSource ? [] : [`These numbers are for ${key}. Set Source trace to ${key} to see the marks on the chart.`]),
+      ...(both ? [] : [`The response does not fall ${drop} dB on ${low === undefined && high === undefined ? 'either side' : low === undefined ? 'the low side' : 'the high side'} within the sweep, so the bandwidth is unknown. Widen the sweep.`]),
+    ];
     return {
       values,
-      marks,
-      ...(both ? { bands: [{ from: low, to: high, label: `${drop} dB` }] } : {
-        note: `The response does not fall ${drop} dB on ${low === undefined && high === undefined ? 'either side' : low === undefined ? 'the low side' : 'the high side'} within the sweep, so the bandwidth is unknown. Widen the sweep.`,
-      }),
+      ...(onSource ? { marks } : {}),
+      ...(onSource && both ? { bands: [{ from: low, to: high, label: `${drop} dB` }] } : {}),
+      ...(notes.length ? { note: notes.join(' ') } : {}),
     };
   }
 
@@ -60,6 +66,21 @@
       accepts: ['network'],
       params: { drop: { kind: 'number', title: 'Drop below peak', help: 'Where the band edges are measured.', unit: 'dB', defaultValue: 3, min: 0.1, max: 80, step: 1 } },
       compute,
+    }],
+    presets: [{
+      id: 'filter-check',
+      name: 'Filter check',
+      description: 'S21 with a marker at its peak, S11, and a table of both.',
+      requires: { s21: { kind: 'network', parameter: 'S21' }, s11: { kind: 'network', parameter: 'S11' } },
+      layout: {
+        grid: { rows: 2, cols: 2 },
+        panes: [
+          { cell: [0, 0], span: [1, 2], type: 'chart', traces: ['s21'] },
+          { cell: [1, 0], type: 'chart', traces: ['s11'] },
+          { cell: [1, 1], type: 'table', traces: ['s21', 's11'] },
+        ],
+      },
+      markers: [{ trace: 's21', at: 'max', label: 'Peak' }],
     }] },
   });
 })();
