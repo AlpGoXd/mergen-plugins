@@ -38,7 +38,7 @@
 
   definePlugin({
     id: 'example-csv-report-exporter',
-    name: 'Example CSV Report Exporter',
+    name: 'CSV Report Exporter',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',

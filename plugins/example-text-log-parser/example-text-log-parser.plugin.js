@@ -33,7 +33,7 @@
 
   definePlugin({
     id: 'example-text-log-parser',
-    name: 'Example Bench Logger Parser',
+    name: 'Bench Logger Parser',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',
