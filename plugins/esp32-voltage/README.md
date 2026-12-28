@@ -24,6 +24,6 @@ Draws the voltage on a pin of an ESP32-C5 over its USB cable, as a waveform agai
 
 - Version: 1.0.0
 - Minimum Mergen Scope version: 0.8.0
-- Tested on: an ESP32-C5 DevKit.
+- Tested on: an ESP32-C5 DevKit, before the baud rate setting and the serial log were added.
 
 License: MIT
