@@ -21,7 +21,6 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 
 | Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
-| [ESP32 voltage](plugins/esp32-voltage/) | Shows the voltage on an ESP32 pin over USB. Needs a small program on the board. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [VNA bridge](plugins/vna-bridge/) | Measures S-parameters with a VNA, through a bridge program that you run on your computer. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 
 ### Simulated instruments
