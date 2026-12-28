@@ -21,6 +21,8 @@ plugins/<id>/README.md
 
 `<id>` is the `id` inside your plugin.
 
+**Without git:** [open a "Send a plugin" issue](../../issues/new?template=plugin.yml) and attach your files.
+
 ## Choose a name
 
 Say what the plugin does or which instrument it is for, in a few plain words. Capitalise only the first word, names and abbreviations.
@@ -33,8 +35,6 @@ Say what the plugin does or which instrument it is for, in a few plain words. Ca
 | Export | MATLAB export | `matlab-export` |
 
 Choose the `id` with care: a plugin with a new `id` is a new plugin, not an update.
-
-**Without git:** [open a "Send a plugin" issue](../../issues/new?template=plugin.yml) and attach your files.
 
 ## The README of your plugin
 

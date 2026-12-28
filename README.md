@@ -42,3 +42,7 @@ Found a problem? [Open an issue](../../issues).
 ## Send your own
 
 You don't need to be a programmer. Give an AI assistant the [plugin reference](https://github.com/AlpGoXd/mergen-scope/blob/main/docs/guide/plugin-reference-for-ai.md), describe what you need, and try the result in the app. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to send it.
+
+## License
+
+Each plugin has the license shown in the table. Everything else here is [MIT](LICENSE).
