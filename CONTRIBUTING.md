@@ -74,4 +74,4 @@ node scripts/check.mjs
 
 Send your plugin unsigned. After the review, the maintainer adds a signature at the end of the file. The app then installs it without extra questions and shows **Reviewed by Mergen Scope**. An unsigned plugin still works, but the app warns before installing it.
 
-Changing the file breaks its signature, so an update is reviewed and signed again. A signature can also lose its mark when the signing key is replaced, until the plugin is signed again.
+Changing the file breaks its signature, so an update is reviewed and signed again.
