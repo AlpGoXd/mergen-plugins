@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/icon.svg" width="72" alt=""></p>
 <h1 align="center">Mergen Scope plugins</h1>
-<p align="center">Add instruments, file formats, analyses and export formats to <a href="https://mergenscope.com">Mergen Scope</a>.</p>
+<p align="center">Plugins made by people, for <a href="https://mergenscope.com">Mergen Scope</a>.</p>
 <p align="center"><a href="#install">Install</a> · <a href="#plugins">Plugins</a> · <a href="CONTRIBUTING.md">Send your own</a></p>
 
 ## Install
