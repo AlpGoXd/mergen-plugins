@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AlpGoXd/mergen-scope
+          ref: dev # the next app version, so plugins can be ready before it is released
           path: .app
           persist-credentials: false
       - uses: actions/checkout@v4
