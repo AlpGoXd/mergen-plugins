@@ -59,7 +59,7 @@ for (const id of readdirSync(plugins).sort()) {
     continue;
   }
   if (manifest.id !== id) fail(`the plugin ID is "${manifest.id}", so the folder and file must use that name.`);
-  if (!manifest.minAppVersion) fail('add minAppVersion to the plugin, for example \'0.7.0\'.');
+  if (!manifest.minAppVersion) fail('add minAppVersion to the plugin, for example \'0.8.0\'.');
   for (const line of [`- Version: ${manifest.version}`, `- Needs Mergen Scope: ${manifest.minAppVersion} or newer`]) {
     if (!readmeText.split('\n').includes(line)) fail(`README.md needs the line "${line}".`);
   }

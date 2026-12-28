@@ -188,5 +188,5 @@
     description: "Synthetic waveforms on 1 to 64 channels for demos and testing.",
     contributes: { devices: [createSimulatedOscilloscopeDevice()] }
   };
-  definePlugin({ ...simulatedOscilloscopePlugin, id: "simulated-oscilloscope", minAppVersion: "0.7.0" });
+  definePlugin({ ...simulatedOscilloscopePlugin, id: "simulated-oscilloscope", minAppVersion: "0.8.0" });
 })();

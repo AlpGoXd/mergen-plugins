@@ -144,5 +144,5 @@
     description: "Synthetic carrier, harmonics and noise for demos and testing.",
     contributes: { devices: [createSimulatedSpectrumAnalyzerDevice()] }
   };
-  definePlugin({ ...simulatedSpectrumAnalyzerPlugin, id: "simulated-spectrum-analyzer", minAppVersion: "0.7.0" });
+  definePlugin({ ...simulatedSpectrumAnalyzerPlugin, id: "simulated-spectrum-analyzer", minAppVersion: "0.8.0" });
 })();

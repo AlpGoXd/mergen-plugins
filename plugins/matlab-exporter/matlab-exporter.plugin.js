@@ -31,7 +31,7 @@
   }
 
   definePlugin({
-    id: 'matlab-exporter', name: 'MATLAB export', version: '1.0.0', apiVersion: 1, minAppVersion: '0.7.0',
+    id: 'matlab-exporter', name: 'MATLAB export', version: '1.0.0', apiVersion: 1, minAppVersion: '0.8.0',
     author: 'Alp Gokalp', description: 'Saves a pane as a MATLAB or Octave script.',
     contributes: { exporters: [{
       id: 'm-script', title: 'MATLAB script (.m)', fileExtension: '.m',

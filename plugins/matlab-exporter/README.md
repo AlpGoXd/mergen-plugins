@@ -3,7 +3,7 @@
 **[Download matlab-exporter.plugin.js](matlab-exporter.plugin.js)**, then click **Download raw file** on that page.
 
 - Version: 1.0.0
-- Needs Mergen Scope: 0.7.0 or newer
+- Needs Mergen Scope: 0.8.0 or newer
 
 Saves the traces of a pane as a `.m` script for MATLAB or GNU Octave.
 

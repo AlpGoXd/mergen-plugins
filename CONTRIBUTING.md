@@ -29,7 +29,7 @@ Say what it does, which instruments or files it works with and what you tested i
 
 ```text
 - Version: 1.0.0
-- Needs Mergen Scope: 0.7.0 or newer
+- Needs Mergen Scope: 0.8.0 or newer
 
 License: MIT
 ```

@@ -318,5 +318,5 @@
     };
   }
   const simulatedVnaPlugin = createSimulatedVnaPlugin();
-  definePlugin({ ...simulatedVnaPlugin, id: "simulated-vna", minAppVersion: "0.7.0" });
+  definePlugin({ ...simulatedVnaPlugin, id: "simulated-vna", minAppVersion: "0.8.0" });
 })();
