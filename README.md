@@ -19,14 +19,14 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 <!-- plugins -->
 ### Instruments
 
-| Plugin | What it does | Version | Needs Mergen Scope | Author | License |
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [ESP32 voltage](plugins/esp32-voltage/) | Shows the voltage on an ESP32 pin over USB. Needs a small program on the board. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [VNA bridge](plugins/vna-bridge/) | Measures S-parameters with a VNA, through a bridge program that you run on your computer. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 
 ### Simulated instruments
 
-| Plugin | What it does | Version | Needs Mergen Scope | Author | License |
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [Simulated oscilloscope](plugins/simulated-oscilloscope/) | Synthetic waveforms on 1 to 64 channels for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated spectrum analyzer](plugins/simulated-spectrum-analyzer/) | Synthetic carrier, harmonics and noise for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |
@@ -34,14 +34,14 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 
 ### File import
 
-| Plugin | What it does | Version | Needs Mergen Scope | Author | License |
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [MLOG import](plugins/mlog-import/) | Opens .mlog files, a simple text format that your own logger can write. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [VCD import](plugins/vcd-import/) | Opens .vcd files from logic analyzers and HDL simulators. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 
 ### Analysis
 
-| Plugin | What it does | Version | Needs Mergen Scope | Author | License |
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [Antenna SWR bandwidth](plugins/antenna-swr-bandwidth/) | Finds the band where the SWR of an antenna stays at or below your limit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Filter bandwidth](plugins/filter-bandwidth/) | Insertion loss, bandwidth, centre frequency and Q of a filter. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
@@ -49,7 +49,7 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 
 ### Export
 
-| Plugin | What it does | Version | Needs Mergen Scope | Author | License |
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [CSV report export](plugins/csv-report-export/) | Saves a summary of the traces in a pane, and their samples, as a CSV file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MATLAB export](plugins/matlab-export/) | Saves the traces in a pane as a MATLAB or GNU Octave script. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |

@@ -90,7 +90,7 @@ if (args.includes('--write')) {
   const readme = join(root, 'README.md');
   const tables = GROUPS.map((group) => [group, rows.filter((row) => row.group === group).sort((a, b) => a.name.localeCompare(b.name, 'en'))])
     .filter(([, members]) => members.length)
-    .map(([group, members]) => [`### ${group}`, '', '| Plugin | What it does | Version | Needs Mergen Scope | Author | License |', '|---|---|---|---|---|---|', ...members.map((row) => row.text)].join('\n'));
+    .map(([group, members]) => [`### ${group}`, '', '| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |', '|---|---|---|---|---|---|', ...members.map((row) => row.text)].join('\n'));
   const list = tables.length ? tables.join('\n\n') : '_No plugins yet. [Send the first one](CONTRIBUTING.md)._';
   const text = readFileSync(readme, 'utf8');
   writeFileSync(readme, text.replace(/(<!-- plugins -->)[\s\S]*(<!-- \/plugins -->)/, (_, open, close) => `${open}\n${list}\n${close}`));
