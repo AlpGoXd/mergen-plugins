@@ -20,13 +20,10 @@ No instrument at hand? Start with a [simulated one](#plugins).
 | Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [Antenna check](plugins/antenna-check/) | Check an antenna&#58; SWR and Smith chart, the best match, your frequency and the SWR bandwidth. | 1.1.0 | 0.8.0 | Alp Gokalp | MIT |
-| [CSV report export](plugins/csv-report-export/) | Saves a summary of the traces in a pane, and their samples, as a CSV file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [ESP32 voltage](plugins/esp32-voltage/) | Voltage on an ESP32 pin over USB serial. Needs the example program on the board. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
-| [Filter bandwidth](plugins/filter-bandwidth/) | Insertion loss, bandwidth, centre frequency and Q of a filter. | 1.1.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Gain and phase](plugins/gain-phase/) | Gain, phase and delay between two waveforms, such as the input and output of a circuit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MAT import](plugins/mat-import/) | Opens MATLAB .mat files&#58; S-parameters, or vectors against time or frequency. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MATLAB export](plugins/matlab-export/) | Saves the traces in a pane for MATLAB or GNU Octave, as a script or a .mat file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
-| [MLOG import](plugins/mlog-import/) | Opens .mlog files, a simple text format that your own logger can write. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [NanoVNA](plugins/nanovna/) | Measures S11 and S21 with a NanoVNA over USB. No bridge program needed. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated oscilloscope](plugins/simulated-oscilloscope/) | Synthetic waveforms on 1 to 64 channels for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated spectrum analyzer](plugins/simulated-spectrum-analyzer/) | Synthetic carrier, harmonics and noise for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |

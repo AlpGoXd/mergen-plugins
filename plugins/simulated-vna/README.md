@@ -12,7 +12,7 @@ Choose **Connect → Simulated VNA**, then press **Read**.
 
 The filter is a two-port band-pass centred near 1 GHz. You can set the frequency range, points, sweep time and noise floor, and measure S11 and S21 or all four S-parameters. With **Drift** on, the filter moves a little with a simulated temperature.
 
-Try the [Filter bandwidth](../filter-bandwidth/) analysis on it.
+Try the built-in **3 dB / 10 dB BW** analysis on it.
 
 ## Details
 

@@ -29,7 +29,7 @@ Say what the plugin does or which instrument it is for, in a few plain words. Ca
 |---|---|---|
 | Instrument | VNA bridge | `vna-bridge` |
 | File import | VCD import | `vcd-import` |
-| Analysis | Filter bandwidth | `filter-bandwidth` |
+| Analysis | Gain and phase | `gain-phase` |
 | Export | MATLAB export | `matlab-export` |
 
 Choose the `id` with care: a plugin with a new `id` is a new plugin, not an update.
@@ -38,7 +38,7 @@ Choose the `id` with care: a plugin with a new `id` is a new plugin, not an upda
 
 ## The README of your plugin
 
-Say what it does, how to use it, which instruments or files it works with, its limits and what you tested it on. The [Filter bandwidth](plugins/filter-bandwidth/README.md) page is a good one to copy. Add these lines, matching your plugin's `version` and `minAppVersion`:
+Say what it does, how to use it, which instruments or files it works with, its limits and what you tested it on. The [Gain and phase](plugins/gain-phase/README.md) page is a good one to copy. Add these lines, matching your plugin's `version` and `minAppVersion`:
 
 ```text
 - Version: 1.0.0
