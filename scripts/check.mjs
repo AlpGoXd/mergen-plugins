@@ -25,13 +25,6 @@ const MAX_BYTES = 1024 * 1024;
 const LICENSE = /^License:\s*(MIT|BSD-2-Clause|BSD-3-Clause|Apache-2\.0|GPL-[23]\.0-(?:only|or-later))\s*$/m;
 const errors = [];
 const rows = [];
-const GROUPS = ['Instruments', 'Simulated instruments', 'File import', 'Analysis', 'Export', 'Simple screens', 'Other'];
-/** The README heading a plugin goes under. One that does several things goes under the first. */
-const groupOf = ({ contributes = {} }) => {
-  const has = (kind) => contributes[kind]?.length > 0;
-  if (has('devices')) return contributes.devices.every((device) => device.transport?.kind === 'none') ? 'Simulated instruments' : 'Instruments';
-  return has('parsers') ? 'File import' : has('analyses') ? 'Analysis' : has('exporters') ? 'Export' : has('modes') || has('presets') ? 'Simple screens' : 'Other';
-};
 const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split('.').map(Number));
   const i = x.findIndex((n, k) => n !== y[k]);
@@ -77,7 +70,7 @@ for (const id of readdirSync(plugins).sort()) {
     const previous = loadPlugin(before).version;
     if (!newer(manifest.version, previous)) fail(`the file changed, so the version must be higher than ${previous}.`);
   }
-  rows.push({ group: groupOf(manifest), name: manifest.name, text: `| [${cell(manifest.name)}](plugins/${id}/) | ${cell(manifest.description)} | ${cell(manifest.version)} | ${cell(manifest.minAppVersion ?? '')} | ${cell(manifest.author)} | ${license ?? ''} |` });
+  rows.push({ name: manifest.name, text: `| [${cell(manifest.name)}](plugins/${id}/) | ${cell(manifest.description)} | ${cell(manifest.version)} | ${cell(manifest.minAppVersion ?? '')} | ${cell(manifest.author)} | ${license ?? ''} |` });
 }
 
 if (errors.length) {
@@ -88,10 +81,9 @@ console.log(`${rows.length} plugin(s) passed.`);
 
 if (args.includes('--write')) {
   const readme = join(root, 'README.md');
-  const tables = GROUPS.map((group) => [group, rows.filter((row) => row.group === group).sort((a, b) => a.name.localeCompare(b.name, 'en'))])
-    .filter(([, members]) => members.length)
-    .map(([group, members]) => [`### ${group}`, '', '| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |', '|---|---|---|---|---|---|', ...members.map((row) => row.text)].join('\n'));
-  const list = tables.length ? tables.join('\n\n') : '_No plugins yet. [Send the first one](CONTRIBUTING.md)._';
+  const table = ['| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |', '|---|---|---|---|---|---|',
+    ...rows.sort((a, b) => a.name.localeCompare(b.name, 'en')).map((row) => row.text)].join('\n');
+  const list = rows.length ? table : '_No plugins yet. [Send the first one](CONTRIBUTING.md)._';
   const text = readFileSync(readme, 'utf8');
   writeFileSync(readme, text.replace(/(<!-- plugins -->)[\s\S]*(<!-- \/plugins -->)/, (_, open, close) => `${open}\n${list}\n${close}`));
 }
