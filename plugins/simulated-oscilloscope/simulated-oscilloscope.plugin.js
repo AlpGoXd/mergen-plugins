@@ -2,7 +2,6 @@
 // Copyright (c) 2026 Alp Gokalp
 /*
  * Mergen Scope plugin: synthetic data, not real measurements. Install it in App settings > Plugins.
- * Compiled from src/plugins/builtin/simulated-oscilloscope.ts.
  */
 (function() {
   "use strict";
@@ -48,12 +47,16 @@
   const NAME = "Simulated oscilloscope";
   const SIGNAL_HZ = 1e3;
   const PANEL = {
+    acquisition: { kind: "section", title: "Acquisition" },
     channels: { kind: "number", title: "Channels", help: `Channels in each capture. They share ${MAX_PLUGIN_TRACE_POINTS.toLocaleString("en-US")} points, so more channels allow a shorter record.`, defaultValue: 2, min: 1, max: MAX_PLUGIN_TRACES, integer: true },
     sampleRate: { kind: "frequency", title: "Sample rate", help: "Samples per second.", defaultValue: 1e6, min: 1e4, max: 1e9 },
     recordLength: { kind: "number", title: "Record length", help: "Samples per channel in one reading. Capture time is record length divided by sample rate.", defaultValue: 2048, min: 2, max: MAX_PLUGIN_TRACE_POINTS, integer: true },
+    triggerSection: { kind: "section", title: "Trigger" },
+    mode: { kind: "choice", title: "Trigger mode", help: "Auto captures even without a trigger. Normal waits for one and keeps the last capture.", defaultValue: "Auto", options: ["Auto", "Normal"] },
     trigger: { kind: "number", title: "Trigger position", help: "Where time zero sits in the capture: 0 % is the left edge, 50 % the middle, 100 % the right edge.", unit: "%", defaultValue: 50, min: 0, max: 100, marker: "trigger-position" },
-    level: { kind: "number", title: "Trigger level", help: "Channel 1 voltage at time zero. Outside the signal nothing triggers, and the scope captures anyway (Auto).", unit: "V", defaultValue: 0, min: -10, max: 10, marker: "trigger-level" },
+    level: { kind: "number", title: "Trigger level", help: "Channel 1 voltage at time zero. Outside the signal nothing triggers.", unit: "V", defaultValue: 0, min: -10, max: 10, marker: "trigger-level" },
     edge: { kind: "choice", title: "Trigger edge", help: "Direction in which channel 1 crosses the level at time zero.", defaultValue: "Rising", options: ["Rising", "Falling"] },
+    signalSection: { kind: "section", title: "Signal" },
     waveform: { kind: "choice", title: "Waveform", help: "Shape of the simulated signal.", defaultValue: "Sine", options: ["Sine", "Square", "PRBS"] },
     amplitude: { kind: "number", title: "Amplitude", help: "Peak level of the signal.", unit: "V", defaultValue: 1, min: 0, max: 10 },
     noise: { kind: "number", title: "Noise", help: "Level of the random noise added to the signal.", unit: "V", defaultValue: 0.01, min: 0, max: 1, step: 0.01 },
@@ -126,7 +129,12 @@
               return noiseState / 2 ** 32;
             };
             const triggered = Math.abs(level) < amplitude;
-            ctx.setReadouts?.({ triggered: triggered ? "Found" : "Not found (Auto)" });
+            const waits = !triggered && settings["mode"] === "Normal";
+            ctx.setReadouts?.({ triggered: triggered ? "Found" : waits ? "Waiting" : "Not found (Auto)" });
+            if (waits) {
+              await wait(200, signal);
+              return { kind: "skipped", reason: "No trigger" };
+            }
             const rising = waveform === "Sine" ? Math.asin(triggered ? level / amplitude : 0) : 0;
             const phaseAtZero = !triggered ? 2 * Math.PI * nextRandom() : falling ? Math.PI - rising + 1e-9 : rising;
             const channels = Array.from({ length: channelTotal }, (_, index) => ({

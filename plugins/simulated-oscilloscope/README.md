@@ -13,7 +13,7 @@ Choose **Connect → Simulated oscilloscope**, then press **Read**.
 The signal is a 1 kHz sine or square wave, or a pseudo-random bit pattern (PRBS). You can set:
 
 - 1 to 64 channels, the sample rate and the record length
-- the trigger position, level and edge
+- the trigger mode, position, level and edge. In **Normal** mode, a level outside the signal gives **No trigger** and keeps the last capture
 - the amplitude and the noise
 
 All channels together share 1,000,000 points, so more channels allow a shorter record.
