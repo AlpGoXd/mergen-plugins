@@ -13,6 +13,8 @@ In the Export dialog, choose **Summary CSV report (.csv)**. The file can contain
 
 You can turn either part off, separate columns with a comma, semicolon or tab, and choose how many digits Y values keep. X values always keep full precision.
 
+Numbers always use a decimal point. A name that starts like a spreadsheet formula (`=`, `+`, `-`, `@`) gets a `'` in front, so the spreadsheet does not run it.
+
 ## Details
 
 - Version: 1.0.0

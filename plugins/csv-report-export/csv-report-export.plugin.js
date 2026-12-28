@@ -19,7 +19,9 @@
 
   /** @param {string | number} raw @param {string} sep */
   function csvCell(raw, sep) {
-    const text = String(raw);
+    let text = String(raw);
+    // Trace and file names are not trusted: a spreadsheet would run one that starts like a formula.
+    if (/^[=+\-@\t\r]/.test(text) && !Number.isFinite(Number(text))) text = `'${text}`;
     if (text.includes(sep) || text.includes('"') || text.includes('\n') || text.includes('\r')) {
       return `"${text.replace(/"/g, '""')}"`;
     }
@@ -87,6 +89,7 @@
 
           if (includeHeader) {
             lines.push(csvRow(['Pane', input.name], sep));
+            lines.push(csvRow(['Mergen Scope', ctx.appVersion], sep));
             if (comment) lines.push(csvRow(['Note', comment], sep));
             if (input.networks.length > 0) {
               lines.push(csvRow(['Networks', input.networks.map(n => `${n.name} (${n.ports}-port)`).join('; ')], sep));
