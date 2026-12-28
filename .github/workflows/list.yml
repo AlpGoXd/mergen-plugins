@@ -1,4 +1,4 @@
-# Rewrites the plugin table after a merge. Plugin code runs only in the read-only job.
+# Rewrites the plugin tables after a merge. Plugin code runs only in the read-only job.
 name: List
 on:
   push:

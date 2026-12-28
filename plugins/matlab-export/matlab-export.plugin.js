@@ -31,8 +31,8 @@
   }
 
   definePlugin({
-    id: 'matlab-exporter', name: 'MATLAB export', version: '1.0.0', apiVersion: 1, minAppVersion: '0.8.0',
-    author: 'Alp Gokalp', description: 'Saves a pane as a MATLAB or Octave script.',
+    id: 'matlab-export', name: 'MATLAB export', version: '1.0.0', apiVersion: 1, minAppVersion: '0.8.0',
+    author: 'Alp Gokalp', description: 'Saves the traces in a pane as a MATLAB or GNU Octave script.',
     contributes: { exporters: [{
       id: 'm-script', title: 'MATLAB script (.m)', fileExtension: '.m',
       options: { plot: { kind: 'boolean', title: 'Add plot commands', help: 'The script draws the traces when run.', defaultValue: true } },

@@ -103,7 +103,7 @@
   }
 
   definePlugin({
-    id: 'vcd-logic-parser', name: 'VCD logic capture', version: '1.0.0', apiVersion: 1, minAppVersion: '0.8.0',
+    id: 'vcd-import', name: 'VCD import', version: '1.0.0', apiVersion: 1, minAppVersion: '0.8.0',
     author: 'Alp Gokalp', description: 'Opens .vcd files from logic analyzers and HDL simulators.',
     contributes: { parsers: [{ id: 'vcd', name: 'Value Change Dump (.vcd)', extensions: ['.vcd'], parse }] },
   });

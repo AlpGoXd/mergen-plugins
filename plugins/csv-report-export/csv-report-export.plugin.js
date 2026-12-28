@@ -3,7 +3,7 @@
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
- * CSV report exporter plugin example.
+ * CSV report export.
  * Exports a summary table and optional sample rows for every visible trace in the
  * target pane, with configurable delimiter, precision, header note and `shownWhen` options.
  */
@@ -37,13 +37,13 @@
   }
 
   definePlugin({
-    id: 'example-csv-report-exporter',
-    name: 'CSV Report Exporter',
+    id: 'csv-report-export',
+    name: 'CSV report export',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
-    description: 'Exports a trace summary and sample table as a configurable CSV report.',
+    description: 'Saves a summary of the traces in a pane, and their samples, as a CSV file.',
     contributes: {
       exporters: [{
         id: 'csv-report',

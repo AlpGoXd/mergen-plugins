@@ -13,13 +13,13 @@
   const GREETING = /^MERGEN-VOLTAGE (\d+\.\d+)$/;
 
   definePlugin({
-    id: 'example-esp32-voltage',
+    id: 'esp32-voltage',
     name: 'ESP32 voltage',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
-    description: 'Voltage on an ESP32 pin over USB serial. Needs the example program on the board.',
+    description: 'Shows the voltage on an ESP32 pin over USB. Needs a small program on the board.',
     contributes: {
       devices: [{
         id: 'voltage',

@@ -44,7 +44,7 @@
     }
     return reading(points);
   }
-  const NAME = "Simulated Spectrum Analyzer";
+  const NAME = "Simulated spectrum analyzer";
   const CARRIER_HZ = 75e6;
   const PANEL = {
     start: { kind: "frequency", title: "Start", help: "First frequency of the sweep.", defaultValue: 5e7, min: 0, max: 6e9 },
@@ -138,7 +138,7 @@
   const simulatedSpectrumAnalyzerPlugin = {
     id: "builtin-simulated-spectrum-analyzer",
     name: NAME,
-    version: "1.0.0",
+    version: "1.0.1",
     apiVersion: 1,
     author: "Alp Gokalp",
     description: "Synthetic carrier, harmonics and noise for demos and testing.",

@@ -3,7 +3,7 @@
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
- * Text log parser plugin example for the `.mlog` format (see sample-logger.mlog).
+ * Opens text logs in the `.mlog` format, described in README.md.
  * Header lines start with `#`:
  *   # MERGEN-LOG v1
  *   # title: 1 kHz Quadrature Capture
@@ -32,17 +32,17 @@
   }
 
   definePlugin({
-    id: 'example-text-log-parser',
-    name: 'Bench Logger Parser',
+    id: 'mlog-import',
+    name: 'MLOG import',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
-    description: 'Reads comma-separated .mlog text captures with header metadata.',
+    description: 'Opens .mlog files, a simple text format that your own logger can write.',
     contributes: {
       parsers: [{
         id: 'mlog',
-        name: 'Bench Logger (.mlog)',
+        name: 'MLOG text log (.mlog)',
         extensions: ['.mlog'],
         detect(input, ctx) {
           ctx.signal.throwIfAborted();
@@ -155,7 +155,7 @@
             name,
             traces,
             meta: {
-              Format: 'Bench Logger v1',
+              Format: 'MERGEN-LOG v1',
               'X column': (columnNames[0] ?? 'x').slice(0, 500),
             },
           };

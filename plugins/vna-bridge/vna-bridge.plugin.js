@@ -3,7 +3,7 @@
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
- * Bench VNA bridge protocol (specific to this example).
+ * VNA bridge protocol, also described in README.md.
  * One JSON object per WebSocket text message, at ws://127.0.0.1:8765/.
  * Requests carry an integer id starting at 1 per connection and an op:
  *   { id, op: "identify" }
@@ -92,13 +92,13 @@
   }
 
   definePlugin({
-    id: 'bridge-vna',
-    name: 'Bench VNA Bridge',
+    id: 'vna-bridge',
+    name: 'VNA bridge',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
-    description: 'Measure S-parameters with a VNA through a local WebSocket bridge.',
+    description: 'Measures S-parameters with a VNA, through a bridge program that you run on your computer.',
     contributes: {
       devices: [{
         id: 'bench-vna',

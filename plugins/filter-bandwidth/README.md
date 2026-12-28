@@ -1,12 +1,27 @@
 # Filter bandwidth
 
-**[Download filter-bandwidth.plugin.js](filter-bandwidth.plugin.js)**, then click **Download raw file** on that page.
+Finds the insertion loss, bandwidth, centre frequency and Q of a filter.
+
+**[Download filter-bandwidth.plugin.js](filter-bandwidth.plugin.js)** (on the next page, click **Download raw file**), then [install it](../../README.md#install).
+
+## Use it
+
+1. Open a measurement that contains S21, such as a Touchstone file.
+2. Choose **+ Add analysis → Filter bandwidth**.
+3. Set **Drop below peak**: 3 dB gives the usual 3 dB bandwidth.
+
+It uses the transmission parameter you are looking at, such as S12, and S21 otherwise.
+
+## Good to know
+
+- Insertion loss is measured at the highest point of the response.
+- Band edges between two measured points are interpolated.
+- If the response does not drop far enough on both sides, the bandwidth is unknown and the result says so. Measure a wider sweep.
+
+## Details
 
 - Version: 1.0.0
 - Minimum Mergen Scope version: 0.8.0
-
-Insertion loss, bandwidth, centre frequency and Q from S21 (or the transmission trace you pick).
-
-Tested on: generated responses.
+- Tested on: generated responses.
 
 License: MIT

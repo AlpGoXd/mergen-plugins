@@ -3,7 +3,7 @@
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
- * Antenna SWR bandwidth analysis plugin example.
+ * Antenna SWR bandwidth analysis.
  * Computes the contiguous frequency band around the best match where VSWR <= limit
  * from a network's reflection S-parameter (S11 or S22).
  *
@@ -46,13 +46,13 @@
   }
 
   definePlugin({
-    id: 'example-antenna-swr-bandwidth',
-    name: 'Antenna SWR Bandwidth',
+    id: 'antenna-swr-bandwidth',
+    name: 'Antenna SWR bandwidth',
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
-    description: 'Finds the frequency band where antenna SWR stays at or below a chosen limit.',
+    description: 'Finds the band where the SWR of an antenna stays at or below your limit.',
     contributes: {
       analyses: [{
         id: 'swr-bandwidth',

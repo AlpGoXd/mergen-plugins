@@ -45,7 +45,7 @@
     }
     return reading(points);
   }
-  const NAME = "Simulated Oscilloscope";
+  const NAME = "Simulated oscilloscope";
   const SIGNAL_HZ = 1e3;
   const PANEL = {
     channels: { kind: "number", title: "Channels", help: `Channels in each capture. They share ${MAX_PLUGIN_TRACE_POINTS.toLocaleString("en-US")} points, so more channels allow a shorter record.`, defaultValue: 2, min: 1, max: MAX_PLUGIN_TRACES, integer: true },
@@ -182,7 +182,7 @@
   const simulatedOscilloscopePlugin = {
     id: "builtin-simulated-oscilloscope",
     name: NAME,
-    version: "1.0.0",
+    version: "1.0.1",
     apiVersion: 1,
     author: "Alp Gokalp",
     description: "Synthetic waveforms on 1 to 64 channels for demos and testing.",
