@@ -34,7 +34,9 @@ No instrument at hand? Start with a [simulated one](#plugins).
 
 ## Is it safe?
 
-Every plugin is reviewed and checked before it is listed. Its page says what it was tested on, so you know what to expect on your bench.
+Every plugin here is checked and signed by the Mergen Scope maintainer. The app recognises the signature, installs the plugin without extra questions and shows a green ✔ **Reviewed by Mergen Scope**.
+
+A plugin from anywhere else shows a yellow ⚠ **Not reviewed by Mergen Scope**: we don't know if it is safe. It still runs in a sandbox, with no internet and no access to your other files, but install it only if you trust where it came from.
 
 Found a problem? [Open an issue](../../issues).
 
