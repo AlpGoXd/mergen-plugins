@@ -22,7 +22,7 @@ const kit = resolve(process.env.MERGEN_KIT ?? '../mergen-scope/plugin-sdk/test-k
 const { loadPlugin } = await import(pathToFileURL(kit).href);
 
 const MAX_BYTES = 1024 * 1024;
-const LICENSE = /^License:\s*(MIT|BSD-2-Clause|BSD-3-Clause|Apache-2\.0)\s*$/m;
+const LICENSE = /^License:\s*(MIT|BSD-2-Clause|BSD-3-Clause|Apache-2\.0|GPL-[23]\.0-(?:only|or-later))\s*$/m;
 const errors = [];
 const rows = [];
 const newer = (a, b) => {
@@ -42,14 +42,15 @@ for (const id of readdirSync(plugins).sort()) {
   if (!lstatSync(folder).isDirectory()) { fail('only plugin folders belong in plugins/.'); continue; }
   const file = `${id}.plugin.js`;
   const names = readdirSync(folder);
-  const extra = names.filter((name) => name !== file && name !== 'README.md');
+  const extra = names.filter((name) => name !== file && name !== 'README.md' && name !== 'LICENSE');
   if (extra.length) fail(`unexpected files: ${extra.join(', ')}.`);
   if (!names.includes(file) || !names.includes('README.md')) { fail(`needs ${file} and README.md.`); continue; }
-  if ([file, 'README.md'].some((name) => !lstatSync(join(folder, name)).isFile())) { fail('links are not allowed.'); continue; }
+  if ([file, 'README.md', 'LICENSE'].filter((name) => names.includes(name)).some((name) => !lstatSync(join(folder, name)).isFile())) { fail('links are not allowed.'); continue; }
   if (lstatSync(join(folder, file)).size > MAX_BYTES) { fail('the plugin is larger than 1 MiB.'); continue; }
   const readmeText = readFileSync(join(folder, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
   const license = LICENSE.exec(readmeText)?.[1];
-  if (!license) fail('README.md needs a line "License: MIT", "License: BSD-2-Clause", "License: BSD-3-Clause" or "License: Apache-2.0".');
+  if (!license) fail('README.md needs a "License:" line: MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0-only or GPL-3.0-or-later.');
+  if (license?.startsWith('GPL') && !names.includes('LICENSE')) fail('a GPL plugin needs the license text in a LICENSE file in its folder.');
 
   let manifest;
   try {
@@ -60,7 +61,7 @@ for (const id of readdirSync(plugins).sort()) {
   }
   if (manifest.id !== id) fail(`the plugin ID is "${manifest.id}", so the folder and file must use that name.`);
   if (!manifest.minAppVersion) fail('add minAppVersion to the plugin, for example \'0.8.0\'.');
-  for (const line of [`- Version: ${manifest.version}`, `- Needs Mergen Scope: ${manifest.minAppVersion} or newer`]) {
+  for (const line of [`- Version: ${manifest.version}`, `- Minimum Mergen Scope version: ${manifest.minAppVersion}`]) {
     if (!readmeText.split('\n').includes(line)) fail(`README.md needs the line "${line}".`);
   }
 
@@ -81,7 +82,7 @@ console.log(`${rows.length} plugin(s) passed.`);
 if (args.includes('--write')) {
   const readme = join(root, 'README.md');
   const table = rows.length
-    ? ['| Plugin | What it does | Version | Needs Mergen Scope | Author | License |', '|---|---|---|---|---|---|', ...rows].join('\n')
+    ? ['| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |', '|---|---|---|---|---|---|', ...rows].join('\n')
     : '_No plugins yet. [Send the first one](CONTRIBUTING.md)._';
   const text = readFileSync(readme, 'utf8');
   writeFileSync(readme, text.replace(/(<!-- plugins -->)[\s\S]*(<!-- \/plugins -->)/, (_, open, close) => `${open}\n${table}\n${close}`));

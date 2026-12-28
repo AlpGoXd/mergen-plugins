@@ -29,14 +29,16 @@ Say what it does, which instruments or files it works with and what you tested i
 
 ```text
 - Version: 1.0.0
-- Needs Mergen Scope: 0.8.0 or newer
+- Minimum Mergen Scope version: 0.8.0
 
 License: MIT
 ```
 
 Your plugin must set `minAppVersion`, the oldest Mergen Scope it works with.
 
-`BSD-2-Clause`, `BSD-3-Clause` and `Apache-2.0` also work.
+`BSD-2-Clause`, `BSD-3-Clause`, `Apache-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `GPL-3.0-only` and `GPL-3.0-or-later` also work. A GPL plugin also needs the license text in `plugins/<id>/LICENSE`.
+
+[Changes for plugin writers](CHANGELOG.md) lists what each Mergen Scope version added.
 
 ## Signing
 

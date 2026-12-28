@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/icon.svg" width="72" alt=""></p>
 <h1 align="center">Mergen Scope plugins</h1>
 <p align="center">Plugins made by the community, for <a href="https://mergenscope.com">Mergen Scope</a> ❤️‍🔥</p>
-<p align="center"><a href="#install">Install</a> · <a href="#plugins">Plugins</a> · <a href="CONTRIBUTING.md">Send your own</a></p>
+<p align="center"><a href="#install">Install</a> · <a href="#plugins">Plugins</a> · <a href="CONTRIBUTING.md">Send your own</a> · <a href="CHANGELOG.md">Changes for plugin writers</a></p>
 
 ## Install
 
@@ -14,7 +14,7 @@ The app never connects to this page. Plugins run in a sandbox and work offline.
 ## Plugins
 
 <!-- plugins -->
-| Plugin | What it does | Version | Needs Mergen Scope | Author | License |
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
 | [Bench VNA Bridge](plugins/bridge-vna/) | Measure S-parameters with a VNA through a local WebSocket bridge. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Example Antenna SWR Bandwidth](plugins/example-antenna-swr-bandwidth/) | Finds the frequency band where antenna SWR stays at or below a chosen limit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
