@@ -29,23 +29,23 @@
     return { a, b, c, error, amplitude: Math.hypot(a, b), phase: Math.atan2(-b, a) };
   }
 
-  /** First guess from rising crossings of the middle level, with hysteresis against noise. */
+  /** First guess from the crossings of the middle level, with hysteresis against noise. */
   function guessFrequency(x, y) {
     let min = Infinity, max = -Infinity;
     for (const v of y) { if (v < min) min = v; if (v > max) max = v; }
     const middle = (min + max) / 2;
     const margin = (max - min) / 8;
-    let armed = false, first, last, count = 0;
-    for (let i = 1; i < y.length; i += 1) {
-      if (y[i] < middle - margin) armed = true;
-      else if (armed && y[i] >= middle && y[i - 1] < middle) {
-        last = x[i - 1] + (x[i] - x[i - 1]) * (middle - y[i - 1]) / (y[i] - y[i - 1]);
-        first ??= last;
-        count += 1;
-        armed = false;
-      }
+    let side = 0; // -1 once clearly below the middle, 1 once clearly above
+    let at; // where the middle was last crossed
+    const crossings = [];
+    for (let i = 0; i < y.length; i += 1) {
+      if (i > 0 && (y[i - 1] < middle) !== (y[i] < middle)) at = x[i - 1] + (x[i] - x[i - 1]) * (middle - y[i - 1]) / (y[i] - y[i - 1]);
+      const now = y[i] > middle + margin ? 1 : y[i] < middle - margin ? -1 : side;
+      if (side && now !== side) crossings.push(at);
+      side = now;
     }
-    return count >= 2 ? (count - 1) / (last - first) : undefined;
+    // Crossings are half a period apart for a sine.
+    return crossings.length >= 2 ? (crossings.length - 1) / (2 * (crossings[crossings.length - 1] - crossings[0])) : undefined;
   }
 
   /** Golden-section search for the frequency with the smallest fit error near the guess. */
@@ -91,7 +91,7 @@
     let hz = Number(params.frequency);
     if (!(hz > 0)) {
       const guess = guessFrequency(one.x, one.y);
-      if (!guess) throw new Error('Could not find the frequency. Set Frequency, or show at least two cycles.');
+      if (!guess) throw new Error('Could not find the frequency. Set Frequency, or show at least one and a half cycles.');
       hz = refine(one.x, one.y, guess, origin, ctx.signal);
     }
     const spacing = (one.x[one.x.length - 1] - one.x[0]) / (one.x.length - 1);
