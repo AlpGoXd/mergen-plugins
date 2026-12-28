@@ -27,7 +27,7 @@ Say what the plugin does or which instrument it is for, in a few plain words. Ca
 
 | Kind | Name | `id` |
 |---|---|---|
-| Instrument | ESP32 voltage | `esp32-voltage` |
+| Instrument | VNA bridge | `vna-bridge` |
 | File import | VCD import | `vcd-import` |
 | Analysis | Filter bandwidth | `filter-bandwidth` |
 | Export | MATLAB export | `matlab-export` |
