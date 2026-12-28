@@ -22,7 +22,8 @@
     for (let n = 2; n <= last; n += 1) {
       const target = n * f0;
       // The fundamental is known to half a point, so the error grows with the harmonic number.
-      const reach = spacing * Math.max(2, n / 2);
+      // Never more than a third of the fundamental, so the window cannot take in a neighbouring line.
+      const reach = Math.min(spacing * Math.max(2, n / 2), f0 / 3);
       if (target > x[x.length - 1]) { missing += 1; continue; }
       let best = -1;
       for (let i = 0; i < x.length; i += 1) {

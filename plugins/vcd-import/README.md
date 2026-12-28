@@ -10,7 +10,8 @@ Open or drop a `.vcd` file in Mergen Scope. Each signal becomes a trace against 
 
 ## Good to know
 
-- A bus (a signal of several bits) is drawn as one number.
+- A bus (a signal of several bits) is drawn as one number. Buses wider than 53 bits lose their lowest digits.
+- Text values are skipped.
 - Unknown values (`x` and `z`) are drawn as 0. The file info says how many there were.
 - Only the first 64 signals and about 1,000,000 points are read. The file info says if anything was left out.
 

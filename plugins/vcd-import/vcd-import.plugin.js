@@ -81,7 +81,8 @@
         const value = Number(word.slice(1));
         const code = words[at++];
         if (Number.isFinite(value)) change(code, value);
-      } else if (word === '$comment') untilEnd();
+      } else if (first === 's') at += 1; // a text value: skip its identifier too
+      else if (word === '$comment') untilEnd();
     }
 
     const traces = [];
