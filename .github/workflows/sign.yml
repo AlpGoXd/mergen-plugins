@@ -1,6 +1,8 @@
 # Signs a reviewed plugin with the signing key held in the "signing" environment.
 # Started by hand (or by the maintainer's agent), never by a push or a pull request.
 # It reads plugin files as text and never runs them.
+# Both jobs use the commit that main was at when the run started, so what you look at before approving is
+# exactly what gets signed, even if main changes in between.
 name: Sign
 on:
   workflow_dispatch:
@@ -9,16 +11,39 @@ on:
         description: Plugin folder name, or "all" after replacing the signing key
         required: true
         type: string
-      sha256:
-        description: SHA-256 of the reviewed plugin file (not used with "all")
-        required: false
-        type: string
 permissions:
   contents: read
 concurrency:
   group: sign
 jobs:
+  show:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      # Inputs arrive as environment variables, so their text is never run as shell code.
+      - name: Show what will be signed
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          [[ "$PLUGIN" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "Not a plugin name."; exit 1; }
+          if [ "$PLUGIN" = all ]; then files=(plugins/*/*.plugin.js); else files=("plugins/$PLUGIN/$PLUGIN.plugin.js"); fi
+          {
+            echo "## Read before you approve"
+            echo
+            for file in "${files[@]}"; do
+              [ -f "$file" ] && [ ! -L "$file" ] || { echo "No such plugin." >&2; exit 1; }
+              echo "- [$file]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/$file), SHA-256 \`$(sha256sum "$file" | cut -d' ' -f1)\`"
+            done
+            echo
+            echo "Approving signs exactly this. The app then shows **Reviewed by Mergen Scope**."
+          } >> "$GITHUB_STEP_SUMMARY"
   sign:
+    needs: show
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -27,20 +52,14 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Go to the commit that was shown
+        run: git reset --hard "$GITHUB_SHA"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      # Inputs arrive as environment variables, so their text is never run as shell code.
-      - name: Check what will be signed
-        env:
-          PLUGIN: ${{ inputs.plugin }}
-          SHA256: ${{ inputs.sha256 }}
-        run: |
-          [[ "$PLUGIN" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "Not a plugin name."; exit 1; }
-          [ "$PLUGIN" = all ] && exit 0
-          file="plugins/$PLUGIN/$PLUGIN.plugin.js"
-          [ -f "$file" ] && [ ! -L "$file" ] || { echo "No such plugin."; exit 1; }
-          echo "$SHA256  $file" | sha256sum --check --status || { echo "The file is not the one that was reviewed."; exit 1; }
       - name: Sign
         env:
           PLUGIN: ${{ inputs.plugin }}
