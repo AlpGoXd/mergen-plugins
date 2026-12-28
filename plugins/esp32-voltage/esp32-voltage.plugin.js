@@ -29,9 +29,6 @@
     minAppVersion: '0.8.0',
     author: 'Alp Gokalp',
     description: 'Voltage on an ESP32 pin over USB serial. Needs the example program on the board.',
-    settings: {
-      baudRate: { kind: 'choice', title: 'Baud rate', help: 'Must match the speed in the sketch. The socket marked USB ignores it.', options: ['9600', '57600', '115200', '230400', '460800', '921600'], defaultValue: '115200' },
-    },
     contributes: {
       devices: [{
         id: 'voltage',
@@ -57,7 +54,6 @@
         /** @param {DeviceContext<SerialLink>} ctx @returns {Promise<DeviceSession>} */
         async connect(ctx) {
           const { link } = ctx;
-          const baud = String(ctx.settings.baudRate ?? 115200);
           let leftovers = true; // The board may print its startup text when the port opens.
           let quietCommand = ''; // Repeated identical captures stay quiet so the Log is not flooded.
           let quietNoted = false;
@@ -69,7 +65,7 @@
 
           return {
             async identify() {
-              log(`Identifying at ${baud} baud (USB socket ignores this)`);
+              log('Asking the board who it is');
               let lastAnswer = '';
               let sawGarbled = false;
               for (let attempt = 1; attempt <= 3; attempt += 1) {
@@ -91,12 +87,12 @@
                 if (isGarbled(answer)) sawGarbled = true;
               }
               if (sawGarbled) {
-                throw new Error(`Garbled reply at ${baud} baud. Set Baud rate in plugin settings to match voltage.ino (or use the USB socket).`);
+                throw new Error(`Garbled reply. Set Baud rate in the device box to match voltage.ino (or use the USB socket).`);
               }
               if (lastAnswer) {
-                throw new Error(`Unexpected reply "${formatLine(lastAnswer, 60)}". Upload voltage.ino to the board, or check the Baud rate setting (${baud}).`);
+                throw new Error(`Unexpected reply "${formatLine(lastAnswer, 60)}". Upload voltage.ino to the board, or check the Baud rate setting.`);
               }
-              throw new Error(`No answer at ${baud} baud. Check the Baud rate setting, upload voltage.ino, or press RST on the board.`);
+              throw new Error(`No answer. Check the Baud rate setting, upload voltage.ino, or press RST on the board.`);
             },
 
             check(settings) {
@@ -138,7 +134,7 @@
                   quietCommand = '';
                   logCmdOnce();
                   log(`< (no answer: ${formatLine(errorText(err), 120)})`);
-                  throw new Error(`No answer to "${cmd}" at ${baud} baud. Check the Baud rate setting, USB cable, or press RST.`);
+                  throw new Error(`No answer to "${cmd}". Check the Baud rate setting, USB cable, or press RST.`);
                 }
                 const expected = `DATA ${points}`;
                 if (header !== expected) {
@@ -146,9 +142,9 @@
                   logCmdOnce();
                   log(`< ${formatLine(header) || '(empty line)'}`);
                   if (isGarbled(header)) {
-                    throw new Error(`Garbled reply at ${baud} baud. Check the Baud rate plugin setting matches voltage.ino.`);
+                    throw new Error(`Garbled reply. Check the Baud rate in the device box matches voltage.ino.`);
                   }
-                  throw new Error(`Unexpected reply "${formatLine(header, 60)}" (expected ${expected}). Check voltage.ino and the Baud rate setting (${baud}).`);
+                  throw new Error(`Unexpected reply "${formatLine(header, 60)}" (expected ${expected}). Check voltage.ino and the Baud rate setting.`);
                 }
                 if (verbose) log(`< ${header}`);
 
@@ -203,7 +199,7 @@
                   logCmdOnce();
                   log(`< ${points * 2} bytes, ${formatLine(endLine) || '(empty line)'}`);
                   if (isGarbled(endLine)) {
-                    throw new Error(`Garbled END reply at ${baud} baud. Check the Baud rate plugin setting matches voltage.ino.`);
+                    throw new Error(`Garbled END reply. Check the Baud rate in the device box matches voltage.ino.`);
                   }
                   throw new Error(`The board did not finish the reading (got "${formatLine(endLine, 60)}").`);
                 }

@@ -11,9 +11,9 @@ Draws the voltage on a pin of an ESP32-C5 over its USB cable, as a waveform agai
 3. Choose **Connect → ESP32 voltage** and pick the port.
 4. Set **Sample rate** and **Points**, then press **Read**.
 
-## Settings
+## Baud rate
 
-**App settings → Plugins → ⋯ → Settings…** sets the **Baud rate** (default `115200`, applied on the next connect). It must match `BAUD_RATE` at the top of [voltage.ino](../../extras/esp32-voltage/voltage/voltage.ino). The board's socket marked USB ignores it; the one marked UART does not.
+Pick it in the device's box in the left panel. It must match `BAUD_RATE` at the top of [voltage.ino](../../extras/esp32-voltage/voltage/voltage.ino). The board's socket marked USB ignores it; the one marked UART does not.
 
 ## Good to know
 
@@ -24,6 +24,6 @@ Draws the voltage on a pin of an ESP32-C5 over its USB cable, as a waveform agai
 
 - Version: 1.0.0
 - Minimum Mergen Scope version: 0.8.0
-- Tested on: an ESP32-C5 DevKit, before the baud rate setting and the serial log were added.
+- Tested on: an ESP32-C5 DevKit, before the serial log was added.
 
 License: MIT
