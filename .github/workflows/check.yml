@@ -1,0 +1,40 @@
+# Runs code from a pull request: keep `pull_request` (never `pull_request_target`), read-only, no secrets.
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: AlpGoXd/mergen-scope
+          path: .app
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .base
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # A pull request is checked with the script from main, not with its own copy.
+      - name: Check plugins
+        env:
+          MERGEN_KIT: .app/plugin-sdk/test-kit.mjs
+        run: |
+          if [ -f .base/scripts/check.mjs ]; then
+            node .base/scripts/check.mjs --root . --base .base
+          else
+            node scripts/check.mjs
+          fi

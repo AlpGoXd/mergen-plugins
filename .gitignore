@@ -1,0 +1,12 @@
+# Keys must never be committed
+*.pem
+signing*.json
+mergen-keys/
+
+# Maintainer-only notes and key tools, kept on the maintainer's PC
+/SETUP.md
+/MAINTAINING.md
+/AGENTS.md
+/CLAUDE.md
+/scripts/keygen.mjs
+/scripts/rotate.mjs

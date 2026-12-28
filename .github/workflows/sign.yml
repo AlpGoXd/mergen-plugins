@@ -1,0 +1,66 @@
+# Signs a reviewed plugin with the signing key held in the "signing" environment.
+# Started by hand (or by the maintainer's agent), never by a push or a pull request.
+# It reads plugin files as text and never runs them.
+name: Sign
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Plugin folder name, or "all" after replacing the signing key
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of the reviewed plugin file (not used with "all")
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: sign
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: signing
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      # Inputs arrive as environment variables, so their text is never run as shell code.
+      - name: Check what will be signed
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          SHA256: ${{ inputs.sha256 }}
+        run: |
+          [[ "$PLUGIN" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "Not a plugin name."; exit 1; }
+          [ "$PLUGIN" = all ] && exit 0
+          file="plugins/$PLUGIN/$PLUGIN.plugin.js"
+          [ -f "$file" ] && [ ! -L "$file" ] || { echo "No such plugin."; exit 1; }
+          echo "$SHA256  $file" | sha256sum --check --status || { echo "The file is not the one that was reviewed."; exit 1; }
+      - name: Sign
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSPHRASE: ${{ secrets.SIGNING_PASSPHRASE }}
+        run: |
+          [ -n "$SIGNING_KEY" ] && [ -n "$SIGNING_PASSPHRASE" ] || { echo "The signing secrets are not set."; exit 1; }
+          umask 077
+          key="$RUNNER_TEMP/signing.json"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          if [ "$PLUGIN" = all ]; then target=--all; else target="plugins/$PLUGIN"; fi
+          printf '%s\n' "$SIGNING_PASSPHRASE" | node scripts/sign.mjs --key "$key" "$target"
+      - name: Commit the signature
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          git diff --quiet plugins && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sign $PLUGIN" plugins
+          git pull --rebase
+          git push
