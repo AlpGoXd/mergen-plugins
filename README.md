@@ -27,6 +27,7 @@ No instrument at hand? Start with a [simulated one](#plugins).
 | [MAT import](plugins/mat-import/) | Opens MATLAB .mat files&#58; S-parameters, or vectors against time or frequency. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MATLAB export](plugins/matlab-export/) | Saves the traces in a pane for MATLAB or GNU Octave, as a script or a .mat file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MLOG import](plugins/mlog-import/) | Opens .mlog files, a simple text format that your own logger can write. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
+| [NanoVNA](plugins/nanovna/) | Measures S11 and S21 with a NanoVNA over USB. No bridge program needed. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated oscilloscope](plugins/simulated-oscilloscope/) | Synthetic waveforms on 1 to 64 channels for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated spectrum analyzer](plugins/simulated-spectrum-analyzer/) | Synthetic carrier, harmonics and noise for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated VNA](plugins/simulated-vna/) | Synthetic two-port filter for demos and testing. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
