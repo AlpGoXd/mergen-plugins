@@ -34,7 +34,7 @@
       { label: 'Insertion loss', value: Number((-db[top]).toFixed(3)), unit: 'dB' },
       { label: 'Peak at', value: f[top], unit: 'Hz' },
     ];
-    const marks = [{ x: f[top], label: 'Peak' }];
+    const marks = [];
     if (low !== undefined) { values.push({ label: 'Lower edge (interpolated)', value: low, unit: 'Hz' }); marks.push({ x: low, label: 'Low' }); }
     if (high !== undefined) { values.push({ label: 'Upper edge (interpolated)', value: high, unit: 'Hz' }); marks.push({ x: high, label: 'High' }); }
     const both = low !== undefined && high !== undefined;
@@ -52,14 +52,14 @@
     ];
     return {
       values,
-      ...(onSource ? { marks } : {}),
-      ...(onSource && both ? { bands: [{ from: low, to: high, label: `${drop} dB` }] } : {}),
+      ...(onSource && marks.length ? { marks } : {}),
+      ...(onSource && both ? { bands: [{ from: low, to: high }] } : {}),
       ...(notes.length ? { note: notes.join(' ') } : {}),
     };
   }
 
   definePlugin({
-    id: 'filter-bandwidth', name: 'Filter bandwidth', version: '1.0.0', apiVersion: 1, minAppVersion: '0.8.0',
+    id: 'filter-bandwidth', name: 'Filter bandwidth', version: '1.1.0', apiVersion: 1, minAppVersion: '0.8.0',
     author: 'Alp Gokalp', description: 'Insertion loss, bandwidth, centre frequency and Q of a filter.',
     contributes: { analyses: [{
       id: 'bandwidth', title: 'Filter bandwidth', description: 'Insertion loss, bandwidth and Q from S21.',
@@ -70,17 +70,16 @@
     presets: [{
       id: 'filter-check',
       name: 'Filter check',
-      description: 'S21 with a marker at its peak, S11, and a table of both.',
+      description: 'S21 with its band and bandwidth numbers, and S11 below.',
       requires: { s21: { kind: 'network', parameter: 'S21' }, s11: { kind: 'network', parameter: 'S11' } },
       layout: {
-        grid: { rows: 2, cols: 2 },
+        grid: { rows: 3, cols: 1 },
         panes: [
-          { cell: [0, 0], span: [1, 2], type: 'chart', traces: ['s21'] },
-          { cell: [1, 0], type: 'chart', traces: ['s11'] },
-          { cell: [1, 1], type: 'table', traces: ['s21', 's11'] },
+          { cell: [0, 0], span: [2, 1], type: 'chart', traces: ['s21'] },
+          { cell: [2, 0], type: 'chart', traces: ['s11'] },
         ],
       },
-      markers: [{ trace: 's21', at: 'max', label: 'Peak' }],
+      analyses: [{ analysis: 'bandwidth', trace: 's21' }],
     }] },
   });
 })();

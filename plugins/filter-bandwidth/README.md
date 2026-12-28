@@ -12,7 +12,7 @@ Finds the insertion loss, bandwidth, centre frequency and Q of a filter.
 
 It uses the transmission parameter of **Source trace**, such as S12, and S21 otherwise. Set **Source trace** to that parameter to see the marks and the band on the chart.
 
-**Presets & modes → Apply Filter check** lays out S21 with a marker at its peak, S11 and a table.
+**Presets & modes → Apply Filter check** shows S21 with the band marked, S11 below it, and the bandwidth numbers in the Analysis panel.
 
 ## Good to know
 
@@ -22,7 +22,7 @@ It uses the transmission parameter of **Source trace**, such as S12, and S21 oth
 
 ## Details
 
-- Version: 1.0.0
+- Version: 1.1.0
 - Minimum Mergen Scope version: 0.8.0
 - Tested on: generated responses.
 

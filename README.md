@@ -19,10 +19,9 @@ No instrument at hand? Start with a [simulated one](#plugins).
 <!-- plugins -->
 | Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
-| [Antenna check](plugins/antenna-check/) | A simple screen for checking an antenna&#58; SWR, Smith chart and S11, with the best match and your frequency. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
-| [Antenna SWR bandwidth](plugins/antenna-swr-bandwidth/) | Finds the band where the SWR of an antenna stays at or below your limit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
+| [Antenna check](plugins/antenna-check/) | Check an antenna&#58; SWR and Smith chart, the best match, your frequency and the SWR bandwidth. | 1.1.0 | 0.8.0 | Alp Gokalp | MIT |
 | [CSV report export](plugins/csv-report-export/) | Saves a summary of the traces in a pane, and their samples, as a CSV file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
-| [Filter bandwidth](plugins/filter-bandwidth/) | Insertion loss, bandwidth, centre frequency and Q of a filter. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
+| [Filter bandwidth](plugins/filter-bandwidth/) | Insertion loss, bandwidth, centre frequency and Q of a filter. | 1.1.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Gain and phase](plugins/gain-phase/) | Gain, phase and delay between two waveforms, such as the input and output of a circuit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MAT import](plugins/mat-import/) | Opens MATLAB .mat files&#58; S-parameters, or vectors against time or frequency. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MATLAB export](plugins/matlab-export/) | Saves the traces in a pane for MATLAB or GNU Octave, as a script or a .mat file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
