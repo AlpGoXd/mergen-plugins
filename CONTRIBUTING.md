@@ -25,11 +25,16 @@ plugins/<id>/README.md
 
 ## The README of your plugin
 
-Say what it does, which instruments or files it works with, what you tested it on, and add one license line:
+Say what it does, which instruments or files it works with and what you tested it on. Add these lines, matching your plugin's `version` and `minAppVersion`:
 
 ```text
+- Version: 1.0.0
+- Needs Mergen Scope: 0.7.0 or newer
+
 License: MIT
 ```
+
+Your plugin must set `minAppVersion`, the oldest Mergen Scope it works with.
 
 `BSD-2-Clause`, `BSD-3-Clause` and `Apache-2.0` also work.
 

@@ -53,7 +53,7 @@
   }
 
   definePlugin({
-    id: 'harmonics-thd', name: 'Harmonics and THD', version: '1.0.0', apiVersion: 1,
+    id: 'harmonics-thd', name: 'Harmonics and THD', version: '1.0.0', apiVersion: 1, minAppVersion: '0.7.0',
     author: 'Alp Gokalp', description: 'Harmonic levels and total harmonic distortion of a spectrum.',
     contributes: { analyses: [{
       id: 'thd', title: 'Harmonics and THD', description: 'Levels of the harmonics of the strongest signal.',

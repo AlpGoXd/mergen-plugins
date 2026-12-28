@@ -36,6 +36,7 @@
     name: 'Example Bench Logger Parser',
     version: '1.0.0',
     apiVersion: 1,
+    minAppVersion: '0.7.0',
     author: 'Alp Gokalp',
     description: 'Reads comma-separated .mlog text captures with header metadata.',
     contributes: {

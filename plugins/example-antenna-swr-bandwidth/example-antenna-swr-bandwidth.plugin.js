@@ -50,6 +50,7 @@
     name: 'Example Antenna SWR Bandwidth',
     version: '1.0.0',
     apiVersion: 1,
+    minAppVersion: '0.7.0',
     author: 'Alp Gokalp',
     description: 'Finds the frequency band where antenna SWR stays at or below a chosen limit.',
     contributes: {

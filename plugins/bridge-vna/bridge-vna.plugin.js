@@ -96,6 +96,7 @@
     name: 'Bench VNA Bridge',
     version: '1.0.0',
     apiVersion: 1,
+    minAppVersion: '0.7.0',
     author: 'Alp Gokalp',
     description: 'Measure S-parameters with a VNA through a local WebSocket bridge.',
     contributes: {

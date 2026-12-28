@@ -53,7 +53,7 @@
   }
 
   definePlugin({
-    id: 'filter-bandwidth', name: 'Filter bandwidth', version: '1.0.0', apiVersion: 1,
+    id: 'filter-bandwidth', name: 'Filter bandwidth', version: '1.0.0', apiVersion: 1, minAppVersion: '0.7.0',
     author: 'Alp Gokalp', description: 'Insertion loss, bandwidth, centre frequency and Q of a filter.',
     contributes: { analyses: [{
       id: 'bandwidth', title: 'Filter bandwidth', description: 'Insertion loss, bandwidth and Q from S21.',
