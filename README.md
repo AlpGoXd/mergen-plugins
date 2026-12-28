@@ -52,6 +52,12 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 |---|---|---|---|---|---|
 | [CSV report export](plugins/csv-report-export/) | Saves a summary of the traces in a pane, and their samples, as a CSV file. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [MATLAB export](plugins/matlab-export/) | Saves the traces in a pane as a MATLAB or GNU Octave script. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
+
+### Simple screens
+
+| Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
+|---|---|---|---|---|---|
+| [Antenna check](plugins/antenna-check/) | A simple screen for checking an antenna&#58; SWR, Smith chart and S11, with the best match and your frequency. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 <!-- /plugins -->
 
 ## Is it safe?

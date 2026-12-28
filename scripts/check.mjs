@@ -25,12 +25,12 @@ const MAX_BYTES = 1024 * 1024;
 const LICENSE = /^License:\s*(MIT|BSD-2-Clause|BSD-3-Clause|Apache-2\.0|GPL-[23]\.0-(?:only|or-later))\s*$/m;
 const errors = [];
 const rows = [];
-const GROUPS = ['Instruments', 'Simulated instruments', 'File import', 'Analysis', 'Export', 'Other'];
+const GROUPS = ['Instruments', 'Simulated instruments', 'File import', 'Analysis', 'Export', 'Simple screens', 'Other'];
 /** The README heading a plugin goes under. One that does several things goes under the first. */
 const groupOf = ({ contributes = {} }) => {
   const has = (kind) => contributes[kind]?.length > 0;
   if (has('devices')) return contributes.devices.every((device) => device.transport?.kind === 'none') ? 'Simulated instruments' : 'Instruments';
-  return has('parsers') ? 'File import' : has('analyses') ? 'Analysis' : has('exporters') ? 'Export' : 'Other';
+  return has('parsers') ? 'File import' : has('analyses') ? 'Analysis' : has('exporters') ? 'Export' : has('modes') || has('presets') ? 'Simple screens' : 'Other';
 };
 const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split('.').map(Number));
