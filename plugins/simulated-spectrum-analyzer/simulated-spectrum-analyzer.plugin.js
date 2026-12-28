@@ -145,3 +145,5 @@
   };
   definePlugin({ ...simulatedSpectrumAnalyzerPlugin, id: "simulated-spectrum-analyzer", minAppVersion: "0.8.0" });
 })();
+// mergen-certificate: 1 iiL+QyP6ue/a4YqSjqbCoWF1EwO4oJ66O9O8JNXE0Sw= LXuUIxPZuoa3MgYgRnflv/RP5lDAos9qp3SdYaGEhECFc5ql8A7GV8M6Z5DS11quQo4PN/hza/+BVEeXhKFkDA==
+// mergen-signature: wf5dGGYpUmOrbNT5OYgX2fYvkcaEsfTnXIHQJVnN76jNDxoHY1j8sJzlT1YoXDkyUo/cUxjUQp50w337UixiDA==

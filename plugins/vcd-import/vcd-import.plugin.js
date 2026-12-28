@@ -109,3 +109,5 @@
     contributes: { parsers: [{ id: 'vcd', name: 'Value Change Dump (.vcd)', extensions: ['.vcd'], parse }] },
   });
 })();
+// mergen-certificate: 1 iiL+QyP6ue/a4YqSjqbCoWF1EwO4oJ66O9O8JNXE0Sw= LXuUIxPZuoa3MgYgRnflv/RP5lDAos9qp3SdYaGEhECFc5ql8A7GV8M6Z5DS11quQo4PN/hza/+BVEeXhKFkDA==
+// mergen-signature: PXa1OgdscERW9g8N+5P40vcB7LU/1QZW7QluPUxK1bGHd7XfuWVmKLXwXiT0FG+O8Yw+bQhu7WCZBwBCl6ajDA==
