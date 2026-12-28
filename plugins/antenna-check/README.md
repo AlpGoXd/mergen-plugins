@@ -14,6 +14,7 @@ A simple screen for checking an antenna. It shows SWR, a Smith chart and S11, an
 
 ## Good to know
 
+- The SWR chart shows 1 to 10.
 - If your frequency is outside the measured range, the value shown is from the nearest end and says **Outside the data**.
 - If several traces contain S11, the newest is used and you can choose another.
 
