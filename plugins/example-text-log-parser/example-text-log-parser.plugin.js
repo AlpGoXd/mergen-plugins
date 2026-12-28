@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
@@ -34,7 +36,7 @@
     name: 'Example Bench Logger Parser',
     version: '1.0.0',
     apiVersion: 1,
-    author: 'Mergen Scope',
+    author: 'Alp Gokalp',
     description: 'Reads comma-separated .mlog text captures with header metadata.',
     contributes: {
       parsers: [{

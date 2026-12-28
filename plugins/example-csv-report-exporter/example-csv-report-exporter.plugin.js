@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
@@ -39,7 +41,7 @@
     name: 'Example CSV Report Exporter',
     version: '1.0.0',
     apiVersion: 1,
-    author: 'Mergen Scope',
+    author: 'Alp Gokalp',
     description: 'Exports a trace summary and sample table as a configurable CSV report.',
     contributes: {
       exporters: [{

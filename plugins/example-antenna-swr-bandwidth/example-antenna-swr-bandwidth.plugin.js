@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
@@ -48,7 +50,7 @@
     name: 'Example Antenna SWR Bandwidth',
     version: '1.0.0',
     apiVersion: 1,
-    author: 'Mergen Scope',
+    author: 'Alp Gokalp',
     description: 'Finds the frequency band where antenna SWR stays at or below a chosen limit.',
     contributes: {
       analyses: [{

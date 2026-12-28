@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
@@ -94,7 +96,7 @@
     name: 'Bench VNA Bridge',
     version: '1.0.0',
     apiVersion: 1,
-    author: 'Mergen Scope',
+    author: 'Alp Gokalp',
     description: 'Measure S-parameters with a VNA through a local WebSocket bridge.',
     contributes: {
       devices: [{

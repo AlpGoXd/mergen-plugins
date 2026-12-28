@@ -25,6 +25,8 @@ const MAX_BYTES = 1024 * 1024;
 const LICENSE = /^License:\s*(MIT|BSD-2-Clause|BSD-3-Clause|Apache-2\.0)\s*$/m;
 const errors = [];
 const rows = [];
+// A plugin with several kinds is listed under the first that applies.
+const SECTIONS = [['devices', 'Instruments'], ['parsers', 'File formats'], ['analyses', 'Analyses'], ['exporters', 'Export formats']];
 
 const newer = (a, b) => {
   const [x, y] = [a, b].map((v) => v.split('.').map(Number));
@@ -71,7 +73,8 @@ for (const id of readdirSync(plugins).sort()) {
     const previous = loadPlugin(before).version;
     if (!newer(manifest.version, previous)) fail(`the file changed, so the version must be higher than ${previous}.`);
   }
-  rows.push(`| [${cell(manifest.name)}](plugins/${id}/${file}) | ${cell(manifest.description)} | ${cell(connections(manifest))} | ${cell(manifest.version)} | ${cell(manifest.author)} | ${license ?? ''} |`);
+  const section = SECTIONS.find(([kind]) => manifest.contributes[kind]?.length)?.[1];
+  rows.push({ section, line: `| [${cell(manifest.name)}](plugins/${id}/${file}) | ${cell(manifest.description)} | ${cell(connections(manifest))} | ${cell(manifest.version)} | ${cell(manifest.author)} | ${license ?? ''} |` });
 }
 
 if (errors.length) {
@@ -83,7 +86,10 @@ console.log(`${rows.length} plugin(s) passed.`);
 if (args.includes('--write')) {
   const readme = join(root, 'README.md');
   const table = rows.length
-    ? ['| Plugin | What it does | Connects to | Version | Author | License |', '|---|---|---|---|---|---|', ...rows].join('\n')
+    ? SECTIONS.map(([, title]) => {
+      const lines = rows.filter((row) => row.section === title).map((row) => row.line);
+      return lines.length ? [`### ${title}`, '', '| Plugin | What it does | Connects to | Version | Author | License |', '|---|---|---|---|---|---|', ...lines].join('\n') : '';
+    }).filter(Boolean).join('\n\n')
     : '_No plugins yet. [Send the first one](CONTRIBUTING.md)._';
   const text = readFileSync(readme, 'utf8');
   writeFileSync(readme, text.replace(/(<!-- plugins -->)[\s\S]*(<!-- \/plugins -->)/, (_, open, close) => `${open}\n${table}\n${close}`));

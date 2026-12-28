@@ -4,4 +4,4 @@ Opens `.mlog` text captures. [Sample file](https://github.com/AlpGoXd/mergen-sco
 
 Tested on: the sample file.
 
-License: Apache-2.0
+License: MIT

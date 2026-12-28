@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /// <reference path="../../plugin-sdk/mergen-plugin.d.ts" />
 // @ts-check
 /*
@@ -16,7 +18,7 @@
     version: '1.0.0',
     apiVersion: 1,
     minAppVersion: '0.7.0',
-    author: 'Mergen Scope',
+    author: 'Alp Gokalp',
     description: 'Voltage on an ESP32 pin over USB serial. Needs the example program on the board.',
     contributes: {
       devices: [{

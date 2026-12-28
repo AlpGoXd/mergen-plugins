@@ -4,4 +4,4 @@ Insertion loss, bandwidth, centre frequency and Q from S21 (or the transmission 
 
 Tested on: generated responses.
 
-License: Apache-2.0
+License: MIT

@@ -4,4 +4,4 @@ Opens Value Change Dump (`.vcd`) files as time traces. Vectors are drawn as numb
 
 Tested on: small generated files, not yet a real capture.
 
-License: Apache-2.0
+License: MIT

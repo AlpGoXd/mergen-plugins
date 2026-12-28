@@ -4,4 +4,4 @@ Finds the band around the best match where SWR stays at or below a limit. Needs 
 
 Tested on: sample data.
 
-License: Apache-2.0
+License: MIT

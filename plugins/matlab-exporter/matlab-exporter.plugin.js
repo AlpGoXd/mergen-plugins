@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 // @ts-check
 // Saves the traces of a pane as a MATLAB / GNU Octave script that rebuilds the data and plots it.
 (() => {
@@ -30,7 +32,7 @@
 
   definePlugin({
     id: 'matlab-exporter', name: 'MATLAB export', version: '1.0.0', apiVersion: 1,
-    author: 'Mergen Scope', description: 'Saves a pane as a MATLAB or Octave script.',
+    author: 'Alp Gokalp', description: 'Saves a pane as a MATLAB or Octave script.',
     contributes: { exporters: [{
       id: 'm-script', title: 'MATLAB script (.m)', fileExtension: '.m',
       options: { plot: { kind: 'boolean', title: 'Add plot commands', help: 'The script draws the traces when run.', defaultValue: true } },

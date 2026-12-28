@@ -4,4 +4,4 @@ Reads S-parameters through a program on your computer that listens on `ws://127.
 
 Tested on: no real VNA.
 
-License: Apache-2.0
+License: MIT

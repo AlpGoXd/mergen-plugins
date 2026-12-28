@@ -4,4 +4,4 @@ Shows the voltage on an ESP32 pin over USB serial. Flash [voltage.ino](https://g
 
 Tested on: an ESP32-C5 DevKit.
 
-License: Apache-2.0
+License: MIT

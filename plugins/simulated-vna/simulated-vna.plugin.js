@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /*
  * Mergen Scope plugin: synthetic data, not real measurements. Install it in App settings > Plugins.
  * Compiled from src/plugins/builtin/simulated-vna.ts. For code to learn from, see examples/plugins/.
@@ -308,7 +310,7 @@
       name: "Simulated VNA",
       version: "1.0.0",
       apiVersion: 1,
-      author: "Mergen Scope",
+      author: "Alp Gokalp",
       description: "Synthetic two-port filter for demos and testing.",
       contributes: {
         devices: [createSimulatedVnaDevice()]

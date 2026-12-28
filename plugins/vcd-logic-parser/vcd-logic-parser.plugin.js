@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 // @ts-check
 // Opens Value Change Dump (.vcd) files from logic analyzers and HDL simulators as time traces.
 (() => {
@@ -102,7 +104,7 @@
 
   definePlugin({
     id: 'vcd-logic-parser', name: 'VCD logic capture', version: '1.0.0', apiVersion: 1,
-    author: 'Mergen Scope', description: 'Opens .vcd files from logic analyzers and HDL simulators.',
+    author: 'Alp Gokalp', description: 'Opens .vcd files from logic analyzers and HDL simulators.',
     contributes: { parsers: [{ id: 'vcd', name: 'Value Change Dump (.vcd)', extensions: ['.vcd'], parse }] },
   });
 })();

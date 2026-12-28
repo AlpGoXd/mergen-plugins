@@ -4,4 +4,4 @@ A synthetic two-port filter, for demos and testing. Try the Filter bandwidth ana
 
 Tested on: Synthetic data; no instrument involved.
 
-License: Apache-2.0
+License: MIT

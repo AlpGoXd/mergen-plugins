@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 // @ts-check
 // Harmonic levels and total harmonic distortion of the strongest signal in a spectrum.
 (() => {
@@ -52,7 +54,7 @@
 
   definePlugin({
     id: 'harmonics-thd', name: 'Harmonics and THD', version: '1.0.0', apiVersion: 1,
-    author: 'Mergen Scope', description: 'Harmonic levels and total harmonic distortion of a spectrum.',
+    author: 'Alp Gokalp', description: 'Harmonic levels and total harmonic distortion of a spectrum.',
     contributes: { analyses: [{
       id: 'thd', title: 'Harmonics and THD', description: 'Levels of the harmonics of the strongest signal.',
       accepts: ['spectrum'],

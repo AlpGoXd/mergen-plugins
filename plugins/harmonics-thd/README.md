@@ -4,4 +4,4 @@ Harmonic levels and total harmonic distortion of the strongest signal in a spect
 
 Tested on: generated spectra.
 
-License: Apache-2.0
+License: MIT

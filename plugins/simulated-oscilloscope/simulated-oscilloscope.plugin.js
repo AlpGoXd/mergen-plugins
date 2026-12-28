@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Alp Gokalp
 /*
  * Mergen Scope plugin: synthetic data, not real measurements. Install it in App settings > Plugins.
  * Compiled from src/plugins/builtin/simulated-oscilloscope.ts. For code to learn from, see examples/plugins/.
@@ -182,7 +184,7 @@
     name: NAME,
     version: "1.0.0",
     apiVersion: 1,
-    author: "Mergen Scope",
+    author: "Alp Gokalp",
     description: "Synthetic waveforms on 1 to 64 channels for demos and testing.",
     contributes: { devices: [createSimulatedOscilloscopeDevice()] }
   };
