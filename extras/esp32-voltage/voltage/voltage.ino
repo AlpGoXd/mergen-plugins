@@ -1,6 +1,6 @@
 // Measures the voltage on GPIO6 of an ESP32-C5 and sends it over USB serial.
 // Goes with plugins/esp32-voltage. Works on both USB sockets of the DevKit.
-// To use another speed, change 115200 below and pick the same Baud rate in the plugin's settings.
+// To use another speed on the UART socket, change BAUD_RATE below and pick the same Baud rate in the plugin's settings.
 //
 // GPIO6 takes 0 to 3.3 V only. GPIO8 gives a 5 Hz square wave: join the two pins to see it.
 //
@@ -8,6 +8,7 @@
 //   capture <rate> <points> answers  DATA <points>, then 2 bytes per point (millivolts, low byte first), then END <microseconds>
 //   stop                    ends a running capture
 
+const unsigned long BAUD_RATE = 115200;  // Must match the plugin's Baud rate setting (UART socket only).
 const int INPUT_PIN = 6;
 const int TEST_PIN = 8;
 const size_t BLOCK = 128;
@@ -57,9 +58,9 @@ void answer(Stream &port) {
 }
 
 void setup() {
-  Serial0.begin(115200);  // socket marked UART
+  Serial0.begin(BAUD_RATE);  // socket marked UART
   usbSocket.setTxBufferSize(4096);
-  usbSocket.begin();      // socket marked USB
+  usbSocket.begin();         // socket marked USB
   ledcAttach(TEST_PIN, 5, 14);
   ledcWrite(TEST_PIN, 1 << 13);
 }
