@@ -10,7 +10,7 @@ Finds the band around an antenna's best match where the SWR stays at or below yo
 2. Choose **+ Add analysis → Antenna SWR bandwidth**.
 3. Set **SWR limit** (2 by default) and **Reflection port**.
 
-You get the bandwidth in Hz and in percent, both band edges, and the best SWR with its frequency. The band is also marked on the chart.
+You get the bandwidth in Hz and in percent, both band edges, and the best SWR with its frequency. The band is also marked on the chart when **Source trace** is the measured reflection parameter.
 
 ## Good to know
 
