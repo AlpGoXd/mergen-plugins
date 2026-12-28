@@ -29,7 +29,6 @@ No instrument at hand? Start with a [simulated one](#plugins).
 | [Simulated spectrum analyzer](plugins/simulated-spectrum-analyzer/) | Synthetic carrier, harmonics and noise for demos and testing. | 1.0.1 | 0.8.0 | Alp Gokalp | MIT |
 | [Simulated VNA](plugins/simulated-vna/) | Synthetic two-port filter for demos and testing. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [VCD import](plugins/vcd-import/) | Opens .vcd files from logic analyzers and HDL simulators. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
-| [VNA bridge](plugins/vna-bridge/) | Measures S-parameters with a VNA, through a bridge program that you run on your computer. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 <!-- /plugins -->
 
 ## Is it safe?

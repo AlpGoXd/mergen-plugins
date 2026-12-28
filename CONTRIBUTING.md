@@ -27,7 +27,7 @@ Say what the plugin does or which instrument it is for, in a few plain words. Ca
 
 | Kind | Name | `id` |
 |---|---|---|
-| Instrument | VNA bridge | `vna-bridge` |
+| Instrument | NanoVNA | `nanovna` |
 | File import | VCD import | `vcd-import` |
 | Analysis | Gain and phase | `gain-phase` |
 | Export | MATLAB export | `matlab-export` |
