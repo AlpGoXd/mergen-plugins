@@ -21,7 +21,6 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 
 | Plugin | What it does | Version | Minimum Mergen Scope version | Author | License |
 |---|---|---|---|---|---|
-| [NanoVNA](plugins/nanovna/) | Measures S11 and S21 with a NanoVNA over USB. No bridge program needed. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [VNA bridge](plugins/vna-bridge/) | Measures S-parameters with a VNA, through a bridge program that you run on your computer. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 
 ### Simulated instruments
@@ -47,7 +46,6 @@ No instrument at hand? Start with a [simulated one](#simulated-instruments).
 | [Antenna SWR bandwidth](plugins/antenna-swr-bandwidth/) | Finds the band where the SWR of an antenna stays at or below your limit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Filter bandwidth](plugins/filter-bandwidth/) | Insertion loss, bandwidth, centre frequency and Q of a filter. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 | [Gain and phase](plugins/gain-phase/) | Gain, phase and delay between two waveforms, such as the input and output of a circuit. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
-| [Harmonics and THD](plugins/harmonics-thd/) | Harmonic levels and total harmonic distortion of a spectrum. | 1.0.0 | 0.8.0 | Alp Gokalp | MIT |
 
 ### Export
 

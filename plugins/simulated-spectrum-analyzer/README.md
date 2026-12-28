@@ -12,7 +12,7 @@ Choose **Connect → Simulated spectrum analyzer**, then press **Read**.
 
 The signal is a 75 MHz carrier with harmonics at 150 and 225 MHz, above a noise floor. You can set the frequency range, points, reference level, resolution bandwidth (RBW) and sweep time.
 
-Try the [Harmonics and THD](../harmonics-thd/) analysis on it.
+Try the built-in Harmonics analysis on it.
 
 ## Details
 
